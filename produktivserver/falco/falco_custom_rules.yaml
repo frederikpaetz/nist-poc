@@ -1,0 +1,34 @@
+- rule: Sensitive File Modified
+  desc: Erkennt Schreibzugriffe auf sicherheitskritische Systemdateien
+  condition: >
+    open_write and
+    fd.name in (/etc/passwd, /etc/shadow, /etc/sudoers, /etc/ssh/sshd_config)
+    and not proc.name in (passwd, chage, visudo, sshd)
+  output: >
+    Sicherheitskritische Datei veraendert
+    (user=%user.name cmd=%proc.cmdline file=%fd.name)
+  priority: CRITICAL
+  tags: [nist, identity, filesystem]
+
+- rule: Unexpected Shell Spawned
+  desc: Erkennt das Erscheinen unerwarteter Shell-Prozesse
+  condition: >
+    spawned_process and
+    proc.name in (bash, sh, zsh, dash) and
+    not proc.pname in (sshd, sudo, su, ansible, python3, bash, sh)
+  output: >
+    Unerwarteter Shell-Prozess erkannt
+    (user=%user.name shell=%proc.name parent=%proc.pname cmd=%proc.cmdline)
+  priority: WARNING
+  tags: [nist, detect, shell]
+
+- rule: SSH Authorized Keys Modified
+  desc: Erkennt Aenderungen an authorized_keys-Dateien
+  condition: >
+    open_write and
+    fd.name glob "/home/*/.ssh/authorized_keys"
+  output: >
+    authorized_keys veraendert
+    (user=%user.name file=%fd.name cmd=%proc.cmdline)
+  priority: CRITICAL
+  tags: [nist, ssh, identity]

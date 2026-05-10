@@ -1,0 +1,47 @@
+================================================================================
+NIST CSF 2.0 PoC – KPI-Report
+Datum:    Thu Apr 30 09:10:26 AM UTC 2026
+Dauer:    141s
+Server:   Produktiv=178.104.33.2 | Sicherheit=204.168.197.57
+================================================================================
+
+IDENTIFY (ID.AM / ID.RA)
+  Asset-Coverage-Rate ............. 98%        [Ziel ≥95%]
+  MTTI ............................ 2s              [Ziel <86400s/24h]
+
+PROTECT (PR.PS / PR.AA)
+  Hardening-Compliance-Rate ........ 0%       [Ziel ≥95%]
+  MTTP (Mean Time to Patch) ........ 25s              [Ziel <86400s/24h]
+
+DETECT (DE.AE / DE.CM)
+  Event-Coverage-Rate .............. 100%            [Ziel ≥95%]
+  MTTD (Mean Time to Detect) ....... 65s              [Ziel <3600s/1h]
+  False-Positive-Rate .............. 0%              [Ziel <10%]
+  Events getriggert ................ 26
+  Events korrekt verarbeitet ........ 26
+
+RESPOND (RS.MA / RS.AN / RS.MI)
+  MTTR (Mean Time to Respond) ...... 30s              [Ziel <14400s/4h]
+  Containment-Success-Rate ......... 100%     [Ziel ≥90%]
+  Auto-Remediation-Rate ............ 100%            [Ziel ≥80%]
+  Stakeholder-Notification-Time .... 144ms            [Ziel <3600000ms/1h]
+  Neue Incident-Log-Einträge ........ 32
+
+RECOVER (RC.RP)
+  Recovery-Success-Rate ............ 75%             [Ziel ≥90%]
+  Backup-Integrität ................ 4/4 Dateien  [Ziel 100%]
+  FIM-Verzeichnisse ................ 4                   [Ziel ≥2]
+  RTO-Simulation ................... N/As           [Ziel <14400s/4h]
+
+WAZUH-INDEXER
+  Docs vor Test .................... 7290
+  Docs nach Test ................... 7312
+  Neue Docs durch Tests ............ 22
+
+GESAMT
+  Tests bestanden .................. 53
+  Tests fehlgeschlagen ............. 1
+  Warnungen ........................ 3
+================================================================================
+KPI-Report: /opt/nist-poc/reports/kpi-20260430-090805.txt
+================================================================================

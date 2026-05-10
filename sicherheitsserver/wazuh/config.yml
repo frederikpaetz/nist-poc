@@ -1,0 +1,10 @@
+﻿nodes:
+  indexer:
+    - name: node-1
+      ip: 204.168.197.57
+  server:
+    - name: wazuh-1
+      ip: 204.168.197.57
+  dashboard:
+    - name: dashboard
+      ip: 204.168.197.57

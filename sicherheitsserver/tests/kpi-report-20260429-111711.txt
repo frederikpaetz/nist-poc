@@ -1,0 +1,32 @@
+================================================================================
+NIST CSF 2.0 PoC - KPI-Report
+Datum:             Wed Apr 29 11:18:04 AM UTC 2026
+Testdauer:         53s
+Produktivserver:   178.104.33.2
+Sicherheitsserver: 204.168.197.57
+================================================================================
+IDENTIFY
+  Asset-Coverage:  98%    Ziel >=95%
+  MTTI:            0.1 Min   Ziel <24h
+PROTECT
+  Hardening-Rate:  0%   Ziel >=95%
+  MTTP:            4s      Ziel <24h
+DETECT
+  Event-Coverage:  100%   Ziel >=95%
+  MTTD:            0.4 Min  Ziel <60min
+  False-Positives: 0/3 Ziel <10%
+  Events gesamt:   20
+  Events erkannt:  20
+RESPOND
+  MTTR:            0.1 Min  Ziel <4h
+  Containment:     100% Ziel >=90%
+  Auto-Remediation:0%  Ziel >=80%
+  Notification:    0.06s     Ziel <1h
+  Incidents neu:   21
+RECOVER
+  Recovery-Rate:   25% Ziel >=90%
+  Backup-Dateien:  0
+  FIM-Verzeichn.:  0
+GESAMT
+  PASS: 42  FAIL: 0  WARN: 9
+================================================================================

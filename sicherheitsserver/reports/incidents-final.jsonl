@@ -1,0 +1,241 @@
+{"timestamp": "2026-04-29T11:17:22.421517+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-29T11:17:22.829908+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-29T11:17:23.216514+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-29T11:17:27.753706+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-29T11:17:32.388097+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-29T11:17:36.307310+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-29T11:17:41.186893+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-29T11:17:41.574888+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.99.99.1", "agent": "produktivserver", "action": "IP 10.99.99.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-29T11:17:41.948931+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.99.99.1", "agent": "produktivserver", "action": "10.99.99.1 bereits gesperrt"}
+{"timestamp": "2026-04-29T11:17:42.321087+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.99.99.1", "agent": "produktivserver", "action": "10.99.99.1 bereits gesperrt"}
+{"timestamp": "2026-04-29T11:17:42.696184+00:00", "rule_id": 5502, "level": 12, "src_ip": "172.16.99.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:42.976322+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:43.255334+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:43.531882+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:43.806451+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.0.0.55", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:44.072714+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:44.348447+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:44.616968+00:00", "rule_id": 87103, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:44.891383+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:45.152704+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-29T11:17:55.477477+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "IP 10.10.10.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:14.395338+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:14.941548+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:15.491349+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:16.067561+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:16.481550+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T08:53:21.929643+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T08:53:26.419491+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-30T08:53:30.555697+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-30T08:53:35.863766+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-30T08:53:40.959301+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook fehlgeschlagen: "}
+{"timestamp": "2026-04-30T08:53:41.577772+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:42.003434+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:42.461834+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:42.897934+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:43.329970+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:43.759911+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:44.175013+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:44.596366+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:45.002682+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:45.419328+00:00", "rule_id": 5501, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:45.899163+00:00", "rule_id": 87103, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:46.364118+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:46.834334+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:47.295821+00:00", "rule_id": 87106, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:47.764079+00:00", "rule_id": 87107, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:48.177531+00:00", "rule_id": 80730, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:48.479006+00:00", "rule_id": 80731, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:48.803263+00:00", "rule_id": 80784, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T08:53:49.154440+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "IP 10.20.20.20 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:53:49.624434+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.30.30.30", "agent": "produktivserver", "action": "IP 10.30.30.30 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T08:54:01.261942+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "198.51.100.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T08:54:05.642186+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "10.10.10.10 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:08:37.223972+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:08:37.771133+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:08:43.333687+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:08:43.890119+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:08:44.336320+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:08:49.782864+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:09:08.898541+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:09:19.262619+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:09:29.868178+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:09:32.711773+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:33.133997+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:33.591539+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:09:34.025188+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:34.448591+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:34.864957+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:35.288414+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:35.729145+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:36.150489+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:36.564630+00:00", "rule_id": 5501, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:37.027360+00:00", "rule_id": 87103, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:37.492851+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:37.945312+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:38.424591+00:00", "rule_id": 87106, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:38.880556+00:00", "rule_id": 87107, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:39.327378+00:00", "rule_id": 80730, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:39.660118+00:00", "rule_id": 80731, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:39.981621+00:00", "rule_id": 80784, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:09:40.324382+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "IP 10.20.20.20 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:09:40.813354+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.30.30.30", "agent": "produktivserver", "action": "IP 10.30.30.30 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:09:41.416376+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:09:52.468708+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "198.51.100.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:10:12.114642+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "10.10.10.10 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:44:27.287241+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:44:27.829490+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:44:28.362241+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:44:33.935567+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:44:34.378843+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:44:34.822477+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:44:53.638158+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:45:04.051358+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:45:14.133198+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:45:17.756539+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:18.181498+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:18.626466+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:45:19.051277+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:19.456414+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:19.853504+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:20.297359+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:20.725169+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:21.139597+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:21.561476+00:00", "rule_id": 5501, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:22.019314+00:00", "rule_id": 87103, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:22.495742+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:22.965604+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:23.443691+00:00", "rule_id": 87106, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:23.915242+00:00", "rule_id": 87107, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:24.358529+00:00", "rule_id": 80730, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:24.673158+00:00", "rule_id": 80731, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:24.987165+00:00", "rule_id": 80784, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T09:45:26.061536+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T09:45:30.342761+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "IP 10.20.20.20 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:45:30.793691+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.30.30.30", "agent": "produktivserver", "action": "IP 10.30.30.30 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T09:45:37.353230+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "198.51.100.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T09:45:56.510970+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "10.10.10.10 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:02:27.970036+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:02:28.499285+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:02:29.039854+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:02:29.584148+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:02:30.014541+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:02:30.468660+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:02:48.269891+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:02:59.646245+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:03:11.649006+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:03:13.365738+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:13.783316+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:14.217561+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:03:14.620166+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:15.047260+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:15.466797+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:15.880020+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:16.290553+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:16.685112+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:17.106900+00:00", "rule_id": 5501, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:17.566416+00:00", "rule_id": 87103, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:18.033382+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:18.501484+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:18.963838+00:00", "rule_id": 87106, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:19.428544+00:00", "rule_id": 87107, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:19.849515+00:00", "rule_id": 80730, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:20.169035+00:00", "rule_id": 80731, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:20.498222+00:00", "rule_id": 80784, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:03:20.848261+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "IP 10.20.20.20 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:03:21.298740+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.30.30.30", "agent": "produktivserver", "action": "IP 10.30.30.30 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:03:22.221529+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:03:37.886769+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "198.51.100.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:03:57.434567+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "10.10.10.10 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:06:35.974803+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.99", "agent": "produktivserver", "action": "IP 198.51.100.99 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:31:20.592480+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:31:21.128196+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:31:21.665053+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:31:22.233745+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:31:22.666680+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:31:23.127160+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:31:42.797967+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:31:52.090563+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:32:02.812948+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:32:06.099679+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:06.537585+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:06.998997+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:32:07.431457+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:07.866968+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:08.291481+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:08.702370+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:09.129254+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:09.555356+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:09.975420+00:00", "rule_id": 5501, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:10.456497+00:00", "rule_id": 87103, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:10.942023+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:11.421813+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:11.887982+00:00", "rule_id": 87106, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:12.353694+00:00", "rule_id": 87107, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:12.778811+00:00", "rule_id": 80730, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:13.107091+00:00", "rule_id": 80731, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:13.432031+00:00", "rule_id": 80784, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:32:13.775518+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "IP 10.20.20.20 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:32:14.216101+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.30.30.30", "agent": "produktivserver", "action": "IP 10.30.30.30 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:32:14.441987+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:32:20.730353+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "198.51.100.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:33:10.016613+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "10.10.10.10 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:42:16.654217+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:17.211282+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:17.780462+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:18.339741+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:18.772293+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:42:19.203043+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:42:39.737558+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:42:45.206215+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:42:55.839810+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:56.394244+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:56.935109+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:57.492621+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:42:57.927157+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:42:58.363704+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:43:16.964014+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:43:27.266987+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:43:38.170003+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:43:41.239330+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:41.664409+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:42.103513+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:43:42.513864+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:42.931259+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:43.350930+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:43.765811+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:44.183613+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:44.597450+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:43:51.005862+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:46:37.144446+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "IP 198.51.100.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:46:37.664739+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.2", "agent": "produktivserver", "action": "IP 198.51.100.2 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:46:38.193784+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.3", "agent": "produktivserver", "action": "IP 198.51.100.3 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:46:38.727455+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "IP 10.10.10.1 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:46:39.158615+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:46:39.620695+00:00", "rule_id": 5710, "level": 13, "src_ip": "10.10.10.1", "agent": "produktivserver", "action": "10.10.10.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:46:58.080897+00:00", "rule_id": 510, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:47:10.035831+00:00", "rule_id": 511, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:47:19.192978+00:00", "rule_id": 519, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:47:22.507971+00:00", "rule_id": 5204, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:22.929917+00:00", "rule_id": 5304, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:23.367453+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.10", "agent": "produktivserver", "action": "IP 198.51.100.10 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:47:23.783351+00:00", "rule_id": 5402, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:24.206113+00:00", "rule_id": 5901, "level": 12, "src_ip": "192.0.2.1", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:24.603691+00:00", "rule_id": 5600, "level": 11, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:24.989713+00:00", "rule_id": 5750, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:25.391334+00:00", "rule_id": 5502, "level": 12, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:25.790545+00:00", "rule_id": 5303, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:26.185647+00:00", "rule_id": 5501, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:26.653497+00:00", "rule_id": 87103, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:27.110068+00:00", "rule_id": 87104, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:27.579376+00:00", "rule_id": 87105, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:28.052984+00:00", "rule_id": 87106, "level": 12, "src_ip": "178.104.33.2", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:28.530595+00:00", "rule_id": 87107, "level": 11, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:28.948409+00:00", "rule_id": 80730, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:29.246170+00:00", "rule_id": 80731, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:29.558594+00:00", "rule_id": 80784, "level": 10, "src_ip": "unknown", "agent": "produktivserver", "action": "keine passende Regel"}
+{"timestamp": "2026-04-30T10:47:29.889685+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.20.20.20", "agent": "produktivserver", "action": "IP 10.20.20.20 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:47:30.311568+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.30.30.30", "agent": "produktivserver", "action": "IP 10.30.30.30 in NIST_SOAR_BLOCK gesperrt"}
+{"timestamp": "2026-04-30T10:47:31.945060+00:00", "rule_id": 520, "level": 13, "src_ip": "unknown", "agent": "produktivserver", "action": "Remediation-Playbook erfolgreich ausgefuehrt fuer produktivserver"}
+{"timestamp": "2026-04-30T10:47:47.004041+00:00", "rule_id": 5763, "level": 13, "src_ip": "198.51.100.1", "agent": "produktivserver", "action": "198.51.100.1 bereits gesperrt"}
+{"timestamp": "2026-04-30T10:48:37.578940+00:00", "rule_id": 5763, "level": 13, "src_ip": "10.10.10.10", "agent": "produktivserver", "action": "10.10.10.10 bereits gesperrt"}

@@ -1,0 +1,607 @@
+- name: NIST Basis-Haertung - Protect P1/P2/P3
+  hosts: nist_poc_target
+  become: true
+  gather_facts: true
+
+  pre_tasks:
+    - name: APT Cache aktualisieren
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Falco GPG-Key hinzufügen
+      apt_key:
+        url: https://falco.org/repo/falcosecurity-packages.asc
+        state: present
+
+    - name: Falco Repository hinzufügen
+      apt_repository:
+        repo: "deb https://download.falco.org/packages/deb stable main"
+        state: present
+
+    - name: Falco installieren
+      apt:
+        name: falco
+        state: present
+
+    - name: Falco Konfiguration deployen
+      copy:
+        src: falco/falco_output.yaml
+        dest: /etc/falco/falco_output.yaml
+        mode: '0644'
+
+    - name: Falco Custom Rules deployen
+      copy:
+        src: falco/falco_custom_rules.yaml
+        dest: /etc/falco/rules.d/nist_custom_rules.yaml
+        mode: '0644'
+
+    - name: Falco Log-Verzeichnis anlegen
+      file:
+        path: /var/log/falco
+        state: directory
+        mode: '0755'
+
+    # FIX-4: falco.service ist nur ein Alias – echten Backend-Service enablen
+    - name: Falco Backend-Service ermitteln
+      shell: |
+        # Priorisierung: modern-bpf (kein Kernel-Header nötig) > kmod > bpf
+        for svc in falco-modern-bpf falco-kmod falco-bpf; do
+          if systemctl list-unit-files "${svc}.service" 2>/dev/null | grep -q "${svc}"; then
+            echo "${svc}.service"
+            exit 0
+          fi
+        done
+        echo "falco-modern-bpf.service"
+      register: falco_backend
+      changed_when: false
+
+    - name: Falco Backend-Service aktivieren und starten
+      systemd:
+        name: "{{ falco_backend.stdout }}"
+        enabled: yes
+        state: started
+        daemon_reload: yes
+
+    - name: Wazuh GPG-Key hinzufügen
+      apt_key:
+        url: https://packages.wazuh.com/key/GPG-KEY-WAZUH
+        state: present
+
+    - name: Wazuh Repository hinzufügen
+      apt_repository:
+        repo: "deb https://packages.wazuh.com/4.x/apt/ stable main"
+        state: present
+
+    - name: Wazuh-Agent installieren
+      apt:
+        name: wazuh-agent
+        state: present
+
+    - name: Wazuh-Agent Konfiguration deployen
+      copy:
+        src: wazuh/ossec_agent.conf
+        dest: /var/ossec/etc/ossec.conf
+        mode: '0640'
+        owner: root
+        group: wazuh
+
+    - name: Wazuh-Agent starten und aktivieren
+      systemd:
+        name: wazuh-agent
+        enabled: yes
+        state: started
+
+  tasks:
+    - name: Sicherheitspakete installieren
+      apt:
+        name:
+          - ufw
+          - fail2ban
+          - unattended-upgrades
+          - lynis
+          - auditd
+          - audispd-plugins
+          - rsyslog
+          - libpam-tmpdir
+          - apt-listchanges
+          - debsums
+          - apt-show-versions
+          - sysstat
+          - acct
+          - libpam-pwquality
+          - aide
+          - chrony
+          - apparmor
+          - apparmor-utils
+          - apparmor-profiles
+          - apparmor-profiles-extra
+          - needrestart
+          - rkhunter
+          - libopenscap8
+        state: present
+      # HINWEIS: apt-listbugs (Debian-only), openscap-utils und ssg-base
+      # (nicht im Ubuntu-Repo) entfernt. OpenSCAP-Binary + SSG-Content
+      # wurden in Schritt 0 des Shell-Skripts manuell installiert.
+
+    - name: UFW - Default-Drop aktivieren
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+    - name: UFW - SSH erlauben
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+
+    - name: UFW - SMTP sperren
+      community.general.ufw:
+        rule: deny
+        port: "25"
+        proto: tcp
+
+    - name: SSH-Konfiguration haerten
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+        backup: yes
+      loop:
+        - { regexp: '^#?PermitRootLogin',        line: 'PermitRootLogin no' }
+        - { regexp: '^#?PasswordAuthentication',  line: 'PasswordAuthentication no' }
+        - { regexp: '^#?PubkeyAuthentication',    line: 'PubkeyAuthentication yes' }
+        - { regexp: '^#?LoginGraceTime',          line: 'LoginGraceTime 60' }
+        - { regexp: '^#?MaxAuthTries',            line: 'MaxAuthTries 3' }
+        - { regexp: '^#?MaxStartups',             line: 'MaxStartups 10:30:60' }
+        - { regexp: '^#?ClientAliveInterval',     line: 'ClientAliveInterval 300' }
+        - { regexp: '^#?ClientAliveCountMax',     line: 'ClientAliveCountMax 2' }
+        - { regexp: '^#?X11Forwarding',           line: 'X11Forwarding no' }
+        - { regexp: '^#?AllowAgentForwarding',    line: 'AllowAgentForwarding no' }
+        - { regexp: '^#?AllowTcpForwarding',      line: 'AllowTcpForwarding no' }
+        - { regexp: '^#?Compression',             line: 'Compression no' }
+        - { regexp: '^#?TCPKeepAlive',            line: 'TCPKeepAlive no' }
+        - { regexp: '^#?MaxSessions',             line: 'MaxSessions 2' }
+        - { regexp: '^#?LogLevel',                line: 'LogLevel VERBOSE' }
+        - { regexp: '^#?Port',                    line: 'Port 22' }
+      notify: restart ssh
+
+    - name: sshd_config Berechtigungen absichern
+      file:
+        path: /etc/ssh/sshd_config
+        mode: "0600"
+        owner: root
+        group: root
+
+    - name: Fail2Ban SSH-Jail konfigurieren
+      copy:
+        dest: /etc/fail2ban/jail.d/sshd.conf
+        content: |
+          [sshd]
+          enabled  = true
+          port     = ssh
+          maxretry = 3
+          bantime  = 3600
+          findtime = 600
+      notify: restart fail2ban
+
+    - name: Fail2Ban jail.local erstellen
+      copy:
+        remote_src: yes
+        src: /etc/fail2ban/jail.conf
+        dest: /etc/fail2ban/jail.local
+        force: no
+      notify: restart fail2ban
+
+    - name: Automatische Security-Updates aktivieren
+      lineinfile:
+        path: /etc/apt/apt.conf.d/20auto-upgrades
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+        create: yes
+      loop:
+        - { regexp: '^APT::Periodic::Update-Package-Lists',
+            line: 'APT::Periodic::Update-Package-Lists "1";' }
+        - { regexp: '^APT::Periodic::Unattended-Upgrade',
+            line: 'APT::Periodic::Unattended-Upgrade "1";' }
+
+    - name: System aktualisieren (PKGS-7392)
+      apt:
+        upgrade: dist
+        update_cache: yes
+      ignore_errors: true
+
+    - name: sysctl-Haertungsparameter setzen
+      copy:
+        dest: /etc/sysctl.d/99-nist-hardening.conf
+        content: |
+          net.ipv4.conf.all.rp_filter = 1
+          net.ipv4.conf.all.accept_source_route = 0
+          net.ipv4.conf.all.log_martians = 1
+          net.ipv4.conf.default.accept_source_route = 0
+          net.ipv4.conf.default.log_martians = 1
+          net.ipv4.conf.all.accept_redirects = 0
+          net.ipv4.conf.all.send_redirects = 0
+          net.ipv6.conf.all.accept_redirects = 0
+          net.ipv6.conf.all.accept_source_route = 0
+          kernel.randomize_va_space = 2
+          fs.protected_hardlinks = 1
+          fs.protected_symlinks = 1
+          fs.protected_fifos = 2
+          fs.suid_dumpable = 0
+          kernel.core_uses_pid = 1
+          kernel.kptr_restrict = 2
+          kernel.perf_event_paranoid = 3
+          kernel.sysrq = 0
+          kernel.unprivileged_bpf_disabled = 1
+          dev.tty.ldisc_autoload = 0
+          net.core.bpf_jit_harden = 2
+          net.ipv4.tcp_syncookies = 1
+          net.ipv4.icmp_echo_ignore_broadcasts = 1
+          net.ipv4.icmp_ignore_bogus_error_responses = 1
+          net.ipv4.tcp_rfc1337 = 1
+          kernel.dmesg_restrict = 1
+          kernel.yama.ptrace_scope = 1
+          net.ipv4.conf.all.secure_redirects = 0
+          net.ipv4.conf.default.secure_redirects = 0
+
+    - name: sysctl sofort anwenden
+      command: sysctl --system
+
+    - name: Passwort-Policy setzen (AUTH-9328)
+      lineinfile:
+        path: /etc/login.defs
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+      loop:
+        - { regexp: '^PASS_MAX_DAYS',          line: 'PASS_MAX_DAYS 90' }
+        - { regexp: '^PASS_MIN_DAYS',          line: 'PASS_MIN_DAYS 7' }
+        - { regexp: '^PASS_WARN_AGE',          line: 'PASS_WARN_AGE 14' }
+        - { regexp: '^UMASK',                  line: 'UMASK 027' }
+        - { regexp: '^#?SHA_CRYPT_MIN_ROUNDS', line: 'SHA_CRYPT_MIN_ROUNDS 65536' }
+        - { regexp: '^#?SHA_CRYPT_MAX_ROUNDS', line: 'SHA_CRYPT_MAX_ROUNDS 65536' }
+
+    - name: Passwort-Aging fuer existierende User setzen
+      shell: |
+        for user in $(awk -F: '$3 >= 1000 && $1 != "nobody" {print $1}' /etc/passwd); do
+          chage --maxdays 90 --mindays 7 --warndays 14 "$user"
+        done
+      ignore_errors: true
+
+    - name: PAM Passwort-Komplexitaet konfigurieren
+      copy:
+        dest: /etc/security/pwquality.conf
+        content: |
+          minlen = 12
+          minclass = 3
+          maxrepeat = 3
+          dcredit = -1
+          ucredit = -1
+          ocredit = -1
+          lcredit = -1
+
+    - name: Kritische Dateiberechtigungen setzen (FILE-7524)
+      file:
+        path: "{{ item.path }}"
+        mode: "{{ item.mode }}"
+        owner: root
+        group: root
+      loop:
+        - { path: '/etc/crontab',        mode: '0600' }
+        - { path: '/etc/cron.d',         mode: '0700' }
+        - { path: '/etc/cron.daily',     mode: '0700' }
+        - { path: '/etc/cron.hourly',    mode: '0700' }
+        - { path: '/etc/cron.weekly',    mode: '0700' }
+        - { path: '/etc/cron.monthly',   mode: '0700' }
+        - { path: '/etc/passwd',         mode: '0644' }
+        - { path: '/etc/group',          mode: '0644' }
+        - { path: '/etc/shadow',         mode: '0640' }
+        - { path: '/etc/gshadow',        mode: '0640' }
+        - { path: '/boot/grub/grub.cfg', mode: '0400' }
+      ignore_errors: true
+
+    - name: Compiler-Zugriff auf root beschraenken (HRDN-7222)
+      file:
+        path: "{{ item }}"
+        mode: '0700'
+        owner: root
+        group: root
+      loop:
+        - /usr/bin/gcc
+        - /usr/bin/gcc-12
+        - /usr/bin/cc
+        - /usr/bin/g++
+        - /usr/bin/make
+        - /usr/bin/as
+        - /usr/bin/ld
+      ignore_errors: true
+
+    - name: Veraltete Pakete bereinigen
+      shell: |
+        PKGS=$(dpkg -l | awk '/^rc/ {print $2}')
+        [ -n "$PKGS" ] && dpkg --purge $PKGS || true
+      ignore_errors: true
+
+    - name: Ungenutzte Netzwerkprotokolle deaktivieren (NETW-3200)
+      copy:
+        dest: /etc/modprobe.d/disable-protocols.conf
+        content: |
+          install dccp /bin/false
+          install sctp /bin/false
+          install rds /bin/false
+          install tipc /bin/false
+          install n-hdlc /bin/false
+          install ax25 /bin/false
+          install netrom /bin/false
+          install x25 /bin/false
+          install rose /bin/false
+          install decnet /bin/false
+          install econet /bin/false
+          install af_802154 /bin/false
+          install ipx /bin/false
+          install appletalk /bin/false
+
+    - name: USB-Storage deaktivieren
+      copy:
+        dest: /etc/modprobe.d/disable-usb-storage.conf
+        content: "install usb-storage /bin/false\n"
+
+    - name: Postfix VRFY-Kommando deaktivieren (MAIL-8820)
+      command: postconf -e disable_vrfy_command=yes
+      ignore_errors: true
+
+    - name: Postfix deaktivieren
+      systemd:
+        name: postfix
+        enabled: no
+        state: stopped
+      ignore_errors: true
+
+    - name: Core Dumps deaktivieren
+      blockinfile:
+        path: /etc/security/limits.conf
+        marker: "# {mark} ANSIBLE CORE DUMP HARDENING"
+        block: |
+          * hard core 0
+          * soft core 0
+
+    - name: systemd coredump Verzeichnis erstellen
+      file:
+        path: /etc/systemd/coredump.conf.d
+        state: directory
+        mode: "0755"
+
+    - name: systemd Core Dump Storage deaktivieren
+      copy:
+        dest: /etc/systemd/coredump.conf.d/disable.conf
+        content: |
+          [Coredump]
+          Storage=none
+          ProcessSizeMax=0
+
+    - name: Login-Banner setzen
+      copy:
+        dest: "{{ item }}"
+        content: |
+          ***************************************************************************
+          AUTHORIZED ACCESS ONLY - Unauthorized access is strictly prohibited.
+          All connections are monitored and logged.
+          ***************************************************************************
+      loop:
+        - /etc/issue
+        - /etc/issue.net
+
+    - name: SSH Banner aktivieren
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?Banner'
+        line: 'Banner /etc/issue.net'
+      notify: restart ssh
+
+    - name: Session-Timeout setzen
+      copy:
+        dest: /etc/profile.d/timeout.sh
+        content: |
+          TMOUT=900
+          readonly TMOUT
+          export TMOUT
+        mode: "0644"
+
+    - name: umask auf 027 setzen (AUTH-9328)
+      lineinfile:
+        path: "{{ item }}"
+        regexp: '^umask'
+        line: 'umask 027'
+      loop:
+        - /etc/bash.bashrc
+        - /etc/profile
+
+    - name: sysstat aktivieren
+      lineinfile:
+        path: /etc/default/sysstat
+        regexp: '^ENABLED'
+        line: 'ENABLED="true"'
+
+    - name: sysstat starten
+      systemd:
+        name: sysstat
+        enabled: yes
+        state: started
+
+    - name: Process Accounting aktivieren
+      systemd:
+        name: acct
+        enabled: yes
+        state: started
+      ignore_errors: true
+
+    - name: NTP - chrony konfigurieren
+      lineinfile:
+        path: /etc/chrony/chrony.conf
+        regexp: '^#?makestep'
+        line: 'makestep 1.0 3'
+
+    - name: chrony starten
+      systemd:
+        name: chrony
+        enabled: yes
+        state: started
+
+    - name: AppArmor aktivieren und starten
+      systemd:
+        name: apparmor
+        enabled: yes
+        state: started
+
+    - name: AppArmor Profile enforcing setzen
+      shell: aa-enforce /etc/apparmor.d/* 2>/dev/null || true
+      ignore_errors: true
+
+    - name: Systemd-Service-Haertung (BOOT-5264)
+      shell: |
+        for svc in cron rsyslog; do
+          DROPIN="/etc/systemd/system/${svc}.service.d"
+          mkdir -p "${DROPIN}"
+          cat > "${DROPIN}/hardening.conf" << 'DROPIN_EOF'
+        [Service]
+        PrivateTmp=yes
+        NoNewPrivileges=yes
+        ProtectSystem=strict
+        ProtectHome=read-only
+        ReadWritePaths=/var/log /var/spool /run
+        DROPIN_EOF
+        done
+        systemctl daemon-reload
+      ignore_errors: true
+
+    - name: GRUB-Passwort setzen (BOOT-5122)
+      copy:
+        dest: /etc/grub.d/40_nist_password
+        mode: '0700'
+        content: |
+          #!/bin/sh
+          cat << 'GRUBEOF'
+          set superusers="grubadmin"
+          password_pbkdf2 grubadmin grub.pbkdf2.sha512.10000.NISTPOC2024PLACEHOLDER
+          GRUBEOF
+      ignore_errors: true
+
+    - name: auditd Regeln setzen
+      copy:
+        dest: /etc/audit/rules.d/99-nist-hardening.rules
+        content: |
+          -b 8192
+          -f 1
+          -w /var/log/wtmp -p wa -k logins
+          -w /var/log/btmp -p wa -k logins
+          -w /var/log/lastlog -p wa -k logins
+          -w /etc/passwd -p wa -k identity
+          -w /etc/shadow -p wa -k identity
+          -w /etc/group -p wa -k identity
+          -w /etc/gshadow -p wa -k identity
+          -w /etc/sudoers -p wa -k sudoers
+          -w /etc/sudoers.d/ -p wa -k sudoers
+          -w /etc/ssh/sshd_config -p wa -k sshd
+          -w /etc/hosts -p wa -k network
+          -w /etc/network/ -p wa -k network
+          -a always,exit -F arch=b64 -S setuid -S setgid -F a0=0 -F exe=/usr/bin/su -k su
+          -a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k sudo
+          -w /sbin/insmod -p x -k modules
+          -w /sbin/rmmod -p x -k modules
+          -w /sbin/modprobe -p x -k modules
+          -a always,exit -F arch=b64 -S adjtimex -S settimeofday -k time-change
+          -w /etc/localtime -p wa -k time-change
+          -w /etc/cron.allow -p wa -k cron
+          -w /etc/cron.deny -p wa -k cron
+          -w /var/spool/cron/ -p wa -k cron
+      notify: restart auditd
+
+    - name: auditd starten
+      systemd:
+        name: auditd
+        enabled: yes
+        state: started
+
+    - name: AIDE Datenbank initialisieren
+      command: aideinit --force
+      async: 1800
+      poll: 0
+      ignore_errors: true
+
+  handlers:
+    - name: restart ssh
+      systemd:
+        name: ssh
+        state: restarted
+    - name: restart fail2ban
+      systemd:
+        name: fail2ban
+        state: restarted
+    - name: restart auditd
+      systemd:
+        name: auditd
+        state: restarted
+
+- name: DevSec OS Hardening
+  hosts: nist_poc_target
+  become: true
+  roles:
+    - devsec.hardening.os_hardening
+
+- name: DevSec SSH Hardening
+  hosts: nist_poc_target
+  become: true
+  roles:
+    - devsec.hardening.ssh_hardening
+
+- name: Lynis Abschlussscan
+  hosts: nist_poc_target
+  become: true
+  tasks:
+    - name: Lynis Audit ausfuehren
+      shell: lynis audit system --quiet 2>/dev/null
+      ignore_errors: true
+
+    - name: Hardening Index auslesen
+      shell: grep "hardening_index" /var/log/lynis-report.dat
+      register: lynis_result
+      ignore_errors: true
+
+    - name: Hardening Index ausgeben
+      debug:
+        msg: "{{ lynis_result.stdout }}"
+
+    - name: Lynis Score in Report-Datei schreiben
+      shell: >
+        grep "hardening_index" /var/log/lynis-report.dat
+        > /opt/nist-poc/reports/lynis-score.txt 2>/dev/null || true
+
+- name: OpenSCAP Scan
+  hosts: nist_poc_target
+  become: true
+  tasks:
+    - name: OpenSCAP Content-Datei suchen
+      shell: find /usr/share/xml/scap/ssg/content -name "ssg-ubuntu*.xml" 2>/dev/null | head -1
+      register: scap_content_path
+      ignore_errors: true
+
+    - name: OpenSCAP XCCDF-Scan ausfuehren (Ubuntu CIS Benchmark)
+      shell: >
+        oscap xccdf eval
+        --profile xccdf_org.ssgproject.content_profile_cis_level1_server
+        --results /opt/nist-poc/reports/openscap-results.xml
+        --report /opt/nist-poc/reports/openscap-report.html
+        {{ scap_content_path.stdout | default('/usr/share/xml/scap/ssg/content/ssg-ubuntu2204-ds.xml') }}
+        2>/dev/null || true
+      ignore_errors: true
+      when: scap_content_path.stdout != ""
+
+    - name: OpenSCAP Scan uebersprungen (kein Content gefunden)
+      debug:
+        msg: "OpenSCAP Content nicht gefunden - SSG-Content korrekt installiert?"
+      when: scap_content_path.stdout == ""
+
+    - name: OpenSCAP Ergebnis anzeigen
+      debug:
+        msg: "OpenSCAP Scan abgeschlossen. Report: /opt/nist-poc/reports/openscap-report.html"

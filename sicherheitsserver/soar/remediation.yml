@@ -1,0 +1,45 @@
+- name: NIST Remediation - Konfigurationsdrift beheben
+  hosts: nist_poc_target
+  become: true
+  gather_facts: false
+  tasks:
+    - name: SSH-Konfiguration wiederherstellen
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+      loop:
+        - { regexp: '^#?PermitRootLogin',        line: 'PermitRootLogin no' }
+        - { regexp: '^#?PasswordAuthentication',  line: 'PasswordAuthentication no' }
+        - { regexp: '^#?MaxAuthTries',            line: 'MaxAuthTries 3' }
+      notify: restart ssh
+
+    - name: UFW Default-Policy sicherstellen
+      ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+
+    - name: Fail2Ban-Status sicherstellen
+      systemd:
+        name: fail2ban
+        state: started
+        enabled: yes
+
+    - name: Wazuh-Agent neu starten
+      systemd:
+        name: wazuh-agent
+        state: restarted
+
+    - name: Remediation-Zeitstempel erfassen
+      shell: >
+        echo "{\"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",
+        \"action\": \"remediation_completed\",
+        \"host\": \"$(hostname)\"}"
+        >> /opt/nist-poc/reports/incidents-final.jsonl
+
+  handlers:
+    - name: restart ssh
+      systemd:
+        name: ssh
+        state: restarted

@@ -1,0 +1,10 @@
+file_output:
+  enabled: true
+  keep_alive: false
+  filename: /var/log/falco/events.json
+
+json_output: true
+json_include_output_property: true
+log_stderr: false
+log_syslog: false
+log_level: warning

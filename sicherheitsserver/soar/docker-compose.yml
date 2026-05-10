@@ -1,0 +1,60 @@
+
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.12.0
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g"
+      - cluster.routing.allocation.disk.threshold_enabled=false
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    ports:
+      - "9200:9200"  # Shuffle auf 9201!
+    restart: unless-stopped
+
+  shuffle-backend:
+    image: ghcr.io/shuffle/shuffle-backend:latest
+    environment:
+      - SHUFFLE_DEFAULT_USERNAME=admin
+      - SHUFFLE_DEFAULT_PASSWORD=Shuffle1234!
+      - SHUFFLE_DEFAULT_APIKEY=6135ea51-51bb-4791-b647-5bf96e9c400d
+      - BACKEND_HOSTNAME=204.168.197.57
+      - SHUFFLE_OPENSEARCH_URL=http://opensearch:9200
+      - DB_LOCATION=/shuffle-database
+      - SHUFFLE_ENCRYPTION_MODIFIER=nist-poc-2024
+      - SHUFFLE_HEALTHCHECK_DISABLED=true
+      - OUTER_HOSTNAME=204.168.197.57
+    ports:
+      - "5001:5001"
+    volumes:
+      - /opt/shuffle/shuffle-database:/shuffle-database
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - opensearch
+    restart: unless-stopped
+
+  shuffle-frontend:
+    image: ghcr.io/shuffle/shuffle-frontend:latest
+    environment:
+      - BACKEND_HOSTNAME=204.168.197.57
+      - BACKEND_PORT=5001
+    ports:
+      - "3000:80"
+    depends_on:
+      - shuffle-backend
+    restart: unless-stopped
+
+  shuffle-orborus:
+    image: ghcr.io/shuffle/shuffle-orborus:latest
+    environment:
+      - SHUFFLE_DOCKER_API_VERSION=1.40
+      - ENVIRONMENT_NAME=production
+      - ORG_ID=default
+      - OUTER_HOSTNAME=204.168.197.57
+    depends_on:
+      - shuffle-backend
+    restart: unless-stopped
+
+volumes:
+  opensearch-data:
